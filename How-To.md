@@ -1,0 +1,42 @@
+## How to transform multiple input files at once?
+
+The `input` parameter accepts `String` or `File` objects by default, but also  `FileTree` objects.
+
+The XSLT transformation will be performed for every `File` in the filetree when you specify it like this:
+
+```gradle
+xslt {
+    stylesheet 'stylesheet.xsl'
+
+    // Transform every .xml file in the "input" directory.
+    input fileTree(dir: 'input', include: '*.xml')
+}
+```
+
+The default output file name is the basename of the input file followed by the extension extracted from the `<xsl:output>` element of the input stylesheet.
+
+## How to use a specific Saxon version for the transformation?
+
+The default Saxon version being used by the plugin currently is Saxon 9.8.0-2 because it's a compile dependency of the plugin.
+
+However, the `saxon-gradle` plugin simply uses the first Saxon artifact found in the classpath.
+Gradle functions can be used to force a specific version of Saxon if multiple versions of Saxon are found in the classpath.
+
+The following snippet forces Gradle and the plugin to use Saxon HE 9.7.0-21 instead of `saxon-gradle`'s default version:
+
+```gradle
+buildscript {
+  repositories {
+    mavenCentral()
+  }
+  dependencies {
+    classpath('net.sf.saxon:Saxon-HE:9.7.0-21'){
+      force = true
+    }
+  }
+}
+
+plugins {
+  id 'com.github.eerohele.saxon-gradle' version '0.6.0'
+}
+```
