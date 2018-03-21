@@ -1,4 +1,4 @@
-## [1]: How to transform multiple input files at once?
+## How to transform multiple input files at once?
 
 The `input` parameter accepts `String` or `File` objects by default, but also  `FileTree` objects.
 
