@@ -57,3 +57,35 @@ plugins {
   id 'com.github.eerohele.saxon-gradle' version '0.6.0'
 }
 ```
+
+## How to run an XSLT pipeline? *Or:* How to execute the plugin multiple times with different paramters?
+
+By default, you cannot execute a Gradle task multiple times with different parameters. However, you can generate mutliple tasks during Runtime which are performed subsequently:
+
+```gradle
+task runXsltPipeline() {
+    // XSLT task for pipeline step 1
+    def taskXslt1 = tasks.create([name: 'XSLT_Step1', type: SaxonXsltTask], {
+      input 'input.xml'
+      stylesheet 'stylsheet-step1.xsl'
+      output 'output-step1.xml'
+      parameters(
+        version: 'project.version'
+      )
+    })
+
+    // XSLT task for pipeline step 2
+    def taskXslt2 = tasks.create([name: 'XSLT_Step2', type: SaxonXsltTask], {
+      input 'output-step1.xml'
+      stylesheet 'stylsheet-step2.xsl'
+      output 'output-final.xml'
+    })
+
+    // make XSLT step 2 depend on step 1
+    taskXslt2.dependsOn taskXslt1
+
+    // make the parent task 'runXsltPipeline' depend on XSLT step 2
+    dependsOn( taskXslt2 )
+  }
+}
+```
