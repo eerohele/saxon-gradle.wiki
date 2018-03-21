@@ -86,6 +86,7 @@ task runXsltPipeline() {
 
     // make the parent task 'runXsltPipeline' depend on XSLT step 2
     dependsOn( taskXslt2 )
-  }
 }
 ```
+
+Then run the whole XSLT pipeline with `gradle runXsltPipeline`.
