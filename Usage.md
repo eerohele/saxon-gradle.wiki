@@ -2,7 +2,7 @@ The `saxon-gradle` plugin can be applied to the Gradle build file with
 
 ```gradle
 plugins {
-    id 'com.github.eerohele.saxon-gradle' version '0.6.0'
+    id 'com.github.eerohele.saxon-gradle' version '0.8.0'
 }
 ```
 
@@ -16,6 +16,33 @@ xslt {
 }
 ```
 
+Or, if generating tasks to run the plugin multiple times in the same project build, it can be applied as a buildscript classpath dependency:
+
+```gradle
+buildscript {
+    dependencies {
+        classpath 'com.github.eerohele.saxon-gradle:com.github.eerohele.saxon-gradle.gradle.plugin:0.8.0'
+    }
+}
+```
+
+Where it can then be used with its simple class name as a task type:
+
+```gradle
+import com.github.eerohele.SaxonXsltTask
+
+. . .
+
+project.tasks.create(
+    [name: taskName, type: SaxonXsltTask], {
+        input "${project.projectDir}/dist/config/config.properties.xml"
+        stylesheet "${project.projectDir}/transforms/build/apply-env-specific-properties.xsl"
+        output "${project.projectDir}/config/config.properties"
+
+        parameters(yourTemplateParametersAsAGroovyMap)
+    }
+)
+```
 
 ## Options
 
